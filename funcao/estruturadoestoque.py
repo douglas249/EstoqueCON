@@ -1,3 +1,4 @@
+
 def estruturadedcionario():
     saco_vermelho = {'sacos vermelhos': 10}
     
@@ -30,12 +31,17 @@ def estruturadelista():
     sacos.append(saco_azul)
     sacos.append(saco_branco)
     sacos.append(saco_vermelho)
+
     
     for sacos in sacos:
-        for material, quantidade in sacos.items():
-            print(f'{material} {quantidade}')
-
+        for i, (material, quantidade) in enumerate (sacos.items()): 
+            print(f'{material:<20} {quantidade:>5}', end = ' | ')
+            if (i + 1) % 3 == 0:
+                print()
     return sacos
+    
+
+    
 
 
 
