@@ -14,7 +14,11 @@ while True:
         if opcao2 == 1:
             (interface.cabeçalho ("MATERIAL DE SACOS"))
             (estruturadoestoque.estruturadelista())
-            break
+
+            
+            break   
+
+            
             
 
 
