@@ -1,22 +1,36 @@
 def inserindo():
     temporario = list()
+
     temporario1 = list()
 
     temporario.append(str(input('Nome do material:')))
+
     temporario.append(int(input('Quantidade do material:')))
+
     temporario1.append(temporario[:])
+
     temporario.clear()
-    print(f'O material: {temporario1[0][0].upper()} e a quantidade do material é: {temporario1[0][1]} foram registradas com sucesso!')
+
+    print(f'\033[32;1mO material: {temporario1[0][0].upper()} e a quantidade do material é: {temporario1[0][1]} foram registradas com sucesso!\033[m')
     while True:
+         
          mais_material = str(input('Deseja inserir mais material [NÃO/SIM]?')).upper()
+
          if mais_material == 'SIM' :
+
             temporario.append(str(input('Nome do material:')))
+
             temporario.append(int(input('Quantidade do material:')))
+
             temporario1.append(temporario[:])
+
             temporario.clear()
          else:
             break
+         
     return temporario1
+
+
 
 
 def retirada(dicionario):
