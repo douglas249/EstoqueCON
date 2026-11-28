@@ -6,7 +6,7 @@ def estruturadelista(lista):
 
     """essa funcao recebe todos os materiais
     que sao registrados e os exibi em uma tabela organizada
-    caso nao tenha nenhum material registrado elaa mostra uma menssagem de alerta ao usuario"""
+    caso nao tenha nenhum material registrado ela mostra uma menssagem de alerta ao usuario"""
     
     if not lista:
 

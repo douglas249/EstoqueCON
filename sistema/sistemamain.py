@@ -4,6 +4,7 @@ from funcao import estruturadoestoque
 from funcao import inserindomaterial
 from time import sleep
 
+
 #--------listas para o recebimento dos equipamentos que serão registrados atraves da função inserindomaterial.inserindo-------------#
 
 
@@ -60,7 +61,7 @@ while True:
         if opcao2 == 3:
             sleep(0.5)
 
-            (interface.cabeçalho ("MATERIAL DE LUVAS AMARELAS"))
+            (interface.cabeçalho ("BONDONAS DE CLORO"))
                         
             estruturadoestoque.estruturadelista(lista2)
         
@@ -87,9 +88,9 @@ while True:
 
             dicionario = dict(lista)
 
-            if tipo == 'BONBONAS' or 'BONBONAS DE CLORO':
+            if tipo == 'BONBONAS' or tipo == 'BONBONAS DE CLORO':
 
-                 lista2 = inserindomaterial.inserindo(lista2)
+                 lista2 = inserindomaterial.inserindo()
                 
                  dicionario = dict(lista2)
 
@@ -101,10 +102,14 @@ while True:
 
         interface.cabeçalho("RETIRANDO MATERIAL")
 
-        dicionario = inserindomaterial.retirada(dicionario)
+    
+        inserindomaterial.retirada(dicionario)
+    
+    if opcao == 4:
+        break
 
         
-        break   
+    
 
             
             
