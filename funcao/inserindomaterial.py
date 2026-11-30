@@ -20,13 +20,15 @@ class Inserindo_Material():
 
                 self.responsavel = responsavel_pelo_registro
 
+                self.cursor = self.conecta_ao_banco.cursor()
+
 
 
         def Inserindo_dados(self):
 
-            cursor = self.conecta_ao_banco.cursor() 
+             
 
-            cursor.execute("""  
+            comando = ("""  
 
                         INSERT INTO estoque (
                         
@@ -40,7 +42,7 @@ class Inserindo_Material():
 
                         VALUES
 
-                        (%s, %s, %s, %s, %s)""" , 
+                        (%s, %s, %s, %s, %s);""" , 
                         
                         ( 
 
@@ -53,7 +55,12 @@ class Inserindo_Material():
                                
                         ))
 
+            conteudo = (self.nome,self.tipo_material,self.quantidade,self.data,self.responsavel)
+
+            self.cursor.execute(comando,conteudo)
+
             self.conecta_ao_banco.commit()
+            self.cursor.close()
 
 
         def __str__(self):

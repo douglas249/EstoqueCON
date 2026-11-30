@@ -1,6 +1,6 @@
 #------ importação das funcões e importação da biblioteca time para intervalo entre os comandos--------#
 from funcao import interface
-from funcao import estruturadoestoque
+from funcao import apresentando_banco
 from funcao import inserindomaterial
 from time import sleep
 
@@ -48,7 +48,7 @@ while True:
 
             (interface.cabeçalho ("MATERIAL DE SACOS"))
 
-            estruturadoestoque.estruturadelista(lista)
+            apresentando_banco.estruturadelista(lista)
         #--------para cada if dentro da ninhada recebe a funcao estruradoestoque, cada uma das opcao recebe uma lista que esta no comeco do programa----------# 
         #    
         if opcao2 == 2:
@@ -56,14 +56,14 @@ while True:
 
             (interface.cabeçalho ("MATERIAL DE LUVAS AMARELAS"))
             
-            estruturadoestoque.estruturadelista(lista1)
+            apresentando_banco.estruturadelista(lista1)
 
         if opcao2 == 3:
             sleep(0.5)
 
             (interface.cabeçalho ("BONDONAS DE CLORO"))
                         
-            estruturadoestoque.estruturadelista(lista2)
+            apresentando_banco.estruturadelista(lista2)
         
     #---------opcao 2 responsavel para fazer o registro dos materias e que serão colocados dentro das listas---------#
 

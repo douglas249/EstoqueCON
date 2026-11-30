@@ -18,7 +18,7 @@ class Tabelas():
         quantidade_do_material INT CHEK (quantidade_do_material -> 0),
         dataderegistro DATETIME,
         responsavel_pelo_registro VARCHAR (300) NOT NULL,
-        PRIMARY KEY(id))
+        PRIMARY KEY(id));
 
         
         """
