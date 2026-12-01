@@ -1,10 +1,14 @@
-#todas as funções de interface estão aqui. são funções simples apenas para dar um visual ao usuario#
+#todas as funções de interface estão aqui. são funções simples apenas para dar um visual ao usuario 
+from rich import print
+
+
+
 def cabeçalho(titulo):
     """funcao para exibir um cabeçaljo"""
 
     print('-' * 90)
 
-    print(f'\033[32;1m{titulo}\033[m'.center(90))
+    print(f'[blue]{titulo}[/]'.center(90))
 
     print('-' * 90)
     
@@ -16,7 +20,7 @@ def menu(msg):
 
     print('-' * 90)
 
-    print(f'\033[32;1m{msg}\033[m'.center(90))
+    print(f'[white]{msg}[/]'.center(90))
 
     return msg
 
