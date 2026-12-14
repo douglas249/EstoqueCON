@@ -3,23 +3,14 @@ from funcao import interface
 
 from funcao import apresentando_banco
 
-from funcao import inserindomaterial
+import requests
 
-from funcao import criacao_tabelas 
-
-from funcao import consultando
-
-from time import sleep
+import time
 
 
-inserir = inserindomaterial.Inserindo_Material()
+requests.post("http://127.0.0.1:8000/tabala_de_estoque/")
 
 
-consulta = consultando.consulta_ao_banco()
-
-criar = criacao_tabelas.Tabelas()
-
-criar.criar_tabelas()
 
 
 while True: 
@@ -50,12 +41,12 @@ while True:
             
             )
 
-    sleep(0.5)
+    time.sleep(0.5)
 
     #-------a opcao 1 sera responsavel por mostrar os equipamentos que estão registrados e que foram retirados utilizando a funcao estruturadoestoque.estrtura de lista--------#
     if opcao == 1:
 
-        sleep(0.5)
+        time.sleep(0.5)
 
         (
             interface.cabeçalho(
@@ -79,14 +70,14 @@ while True:
 
 
         opcao2 = int(input('Visualizar Material...:'))
-        sleep(0.5) 
+        time.sleep(0.5) 
 
 
         #-----dentro da opcao 1 há uma ninhada de condicao para qual material visualizar, recebendo a mesma estruturadodoestoque.estruturadelista------#
 
 
         if opcao2 == 1:
-            sleep(0.5)
+            time.sleep(0.5)
 
             (
                 
@@ -98,7 +89,7 @@ while True:
                 
                 )
 
-            apresenta = consulta.selecionando_tudo()
+            apresenta = requests.get("http://127.0.0.1:8000/visualizar_estoque/")
 
             apresentando_banco.estruturadelista(
                 
@@ -109,7 +100,7 @@ while True:
         #    
         if opcao2 == 2:
 
-            sleep(0.5)
+            time.sleep(0.5)
 
 
             (
@@ -123,7 +114,7 @@ while True:
              )
 
 
-            apresenta1 = consulta.selecionando_nome_material()
+            apresenta1 = requests.get("http://127.0.0.1:8000/visulizar_nome_tipo_estoque/")
 
             
             apresentando_banco.estruturadelista(
@@ -135,7 +126,7 @@ while True:
 
         if opcao2 == 3:
 
-            sleep(0.5)
+            time.sleep(0.5)
 
             (
                 interface.cabeçalho (
@@ -147,7 +138,7 @@ while True:
                 
                 )
 
-            apresenta3 = consulta.selecionando_nome_quantidade
+            apresenta3 = requests.get("http://127.0.0.1:8000/visulizar_nome_quantidade_estoque/")
 
 
             apresentando_banco.estruturadelista(
@@ -166,7 +157,7 @@ while True:
 
     if opcao == 2:
         
-        sleep(0.5)
+        time.sleep(0.5)
 
         interface.cabeçalho(
             
@@ -176,7 +167,7 @@ while True:
 
         lista = [
             
-            "nome", "tipo", "quantidade", "data", "responsavel"
+            "nome", "tipo", "quantidade", "preço", "descricao"
             
             ]
 
@@ -184,7 +175,7 @@ while True:
 
 
         for info in lista:
-            bb = (
+            adiciona = (
 
                 input
 
@@ -198,10 +189,11 @@ while True:
                  
                  )
 
-            lista1.append(bb)
+            lista1.append(adiciona)
 
 
-            inserir.Inserindo_dados(lista1)
+            requests.post("http://127.0.0.1:8000/cadastro_de_material/",
+                          json = {lista1})
 
     #-------opcao 3 sera a parte de retirada do material usando a funcao de inserindomaterial.retirada-------#
 
@@ -209,15 +201,21 @@ while True:
 
     if opcao == 3:
 
-        interface.cabeçalho("RETIRANDO MATERIAL")
+        interface.cabeçalho("VISUALIZANDO PEDIDOS")
 
-    
-        inserindomaterial.retirada(dicionario)
-    
-    if opcao == 4:
+        while True:
 
-        break
+            pedido = requests.get("http://127.0.0.1:8000/visualizar_pedidos/")
 
+            notificao = pedido.json()
+
+            lista = []
+
+            for pedido in notificao:
+                lista.append(pedido)
+
+            time.sleep(60)
+            print(lista) 
         
     
 
