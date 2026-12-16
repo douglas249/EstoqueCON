@@ -13,7 +13,7 @@ def estruturadelista(selecao):
     if quantidade_de_consulta in (
 
          
-         "nome_do_material", "tipo_do_material", "quantidade_do_material", "dataderegistro", "responsavl_pelo_registro"
+         "nome", "tipo", "quantidade", "preco", "descricao"
          
          
          ) >= 5:
@@ -22,7 +22,7 @@ def estruturadelista(selecao):
         mostra = tabulate (
              
              selecao,
-                        headers = ["NOME", "MATERIAL", "QUANTIDADE", "DATA", "RESPONSAVEL"]
+                        headers = ["NOME", "MATERIAL", "QUANTIDADE", "PRECO", "DESCRICÃO"]
                         
                         ,
 
@@ -47,7 +47,7 @@ def estruturadelista(selecao):
 
     elif quantidade_de_consulta in (
          
-         "nome_do_material", "quantidade_do_material"
+         "nome", "quantidade"
          
          ):
             
@@ -77,7 +77,7 @@ def estruturadelista(selecao):
 
     elif quantidade_de_consulta in (
              
-             "nome_do_material", "tipo_de_material"
+             "nome", "tipo"
              
              ):
                 
