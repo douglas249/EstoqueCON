@@ -92,13 +92,23 @@ while True:
                     
                     )
 
-                apresenta = requests.get("http://127.0.0.1:8000/visualizar_estoque/")
+                try:
 
-                apresentando_banco.estruturadelista(
-                    
-                                                    apresenta
-                    
-                    )
+                    apresenta = requests.get("http://127.0.0.1:8000/visualizar_estoque/")
+
+                    if apresenta.status_code == 404:
+
+                        print("Nenhum material encontrado")
+
+                    elif apresenta.status_code == 200:
+
+                        apresentando_banco.estruturadelista(
+                            
+                                                            apresenta
+                            
+                            )
+                except requests.exceptions.ConnectionError:
+                    print("Erro ao conectar.")
             #--------para cada if dentro da ninhada recebe a funcao estruradoestoque, cada uma das opcao recebe uma lista que esta no comeco do programa----------# 
             #    
             if opcao2 == 2:
@@ -115,15 +125,21 @@ while True:
                 
                 )
 
+                try:
+                    apresenta1 = requests.get("http://127.0.0.1:8000/visualizar_nome_tipo_estoque/")
 
-                apresenta1 = requests.get("http://127.0.0.1:8000/visualizar_nome_tipo_estoque/")
+                    if apresenta1.status_code == 404:
 
-                
-                apresentando_banco.estruturadelista(
+                        print("material e tipo do material não encontrado")
 
-                                                    apresenta1
-                    )
+                    elif apresenta1.status_code == 200:
+                    
+                        apresentando_banco.estruturadelista(
 
+                                                            apresenta1
+                            )
+                except requests.exceptions.ConnectionError:
+                                    print("Erro ao conectar.")
 
 
             if opcao2 == 3:
@@ -138,14 +154,21 @@ while True:
                         )
                     
                     )
+                try:
+                    apresenta3 = requests.get("http://127.0.0.1:8000/visualizar_nome_quantidade_estoque/")
 
-                apresenta3 = requests.get("http://127.0.0.1:8000/visualizar_nome_quantidade_estoque/")
+                    if apresenta3.status_code == 404:
+                        print("material e quantidade não encontrado")
+                    elif apresenta3.status_code == 200:
+                    
 
+                        apresentando_banco.estruturadelista(
 
-                apresentando_banco.estruturadelista(
+                                                            apresenta3
+                           )
 
-                                                    apresenta3
-                    )
+                except requests.exceptions.ConnectionError:
+                        print("Erro ao conectar.")
 
 
 
@@ -193,9 +216,9 @@ while True:
 
                 armazernar_variaveis.append(adiciona)
 
-
-                requests.post("http://127.0.0.1:8000/cadastro_de_material/",
-                            json = {armazernar_variaveis})
+            
+            requests.post("http://127.0.0.1:8000/cadastro_de_material/",
+                    json = {armazernar_variaveis})
 
         #-------opcao 3 sera a parte de retirada do material usando a funcao de inserindomaterial.retirada-------#
 
